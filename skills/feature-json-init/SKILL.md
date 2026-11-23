@@ -12,6 +12,8 @@ If `.feature-json.config.json` exists in the repo root, follow every line in `in
 3. Ask for clarifications (you will use answers to fill Resolved Questions section). Interview in detail using the tool you have.
    Ask about technical implementation, UI/UX, edge cases, concerns, and tradeoffs. Don't ask obvious questions, dig into the hard parts I might not have considered.
 4. Create `tasks/<slug>/feature.json`. `<slug>` is a short kebab-case name of the task, e.g. `task-status`. If the folder exists, ask for another name.
+5. Suggest user to review it with user-friendly UX at https://dimabytes.github.io/feature-json
+
 ---
 
 ## Output Format

@@ -12,8 +12,10 @@ const BASE_ROOT_KEYS = ['project', 'description', 'relatedSources', 'tracks', ..
 
 const STEP_KEYS = new Set([
    'id', 'title', 'description', 'changes', 'priority', 'passes', 'ticket', 'designReference',
-   'dependsOn', 'track', 'manual', 'skipReview', 'reviewOf', 'cancelled', 'kind',
+   'dependsOn', 'track', 'manual', 'skipReview', 'reviewOf', 'cancelled', 'kind', 'effort',
 ]);
+
+const EFFORT_LEVELS = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
@@ -87,6 +89,7 @@ function normalizeStep(s, index) {
       skipReview: s.skipReview === true,
       ticket: str(s.ticket),
       kind: str(s.kind),
+      effort: str(s.effort),
       track: str(s.track),
       hasDependsOn: Array.isArray(s.dependsOn),
       dependsOn: strList(s.dependsOn),
@@ -192,6 +195,8 @@ function findWarnings(steps, byId, tracks, parallel) {
       }
       if (s.track && !trackNames.has(s.track)) warn(s.id, `Track "${s.track}" is not a key of the top-level "tracks"`);
       if (s.manual && s.track) warn(s.id, 'A manual step has a track');
+      if (s.effort && !EFFORT_LEVELS.has(s.effort)) warn(s.id, `Unknown effort "${s.effort}" (expected low, medium, high, xhigh or max)`);
+      if (s.manual && s.effort) warn(s.id, 'A manual step has an effort level');
       const reviewId = s.id.startsWith('REVIEW-');
       if (reviewId && !s.reviewOf.length) warn(s.id, 'A REVIEW- id without reviewOf');
       if (!reviewId && s.reviewOf.length) warn(s.id, 'reviewOf on a step whose id does not start with REVIEW-');

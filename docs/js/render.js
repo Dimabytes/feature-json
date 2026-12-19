@@ -86,7 +86,7 @@ export function stepListHtml(model, state) {
       .map((s) => `<button class="step-item st-${s.status}${s.id === state.stepId ? ' selected' : ''}" data-select="${esc(s.id)}">
          ${icon(s.status)}<span class="sr">${STATUS_LABEL[s.status]}</span>
          <span class="si-body">
-            <span class="si-head"><span class="si-id">${esc(s.id)}</span>${s.track ? `<span class="chip">${esc(s.track)}</span>` : ''}${s.manual ? '<span class="chip">✋ manual</span>' : ''}</span>
+            <span class="si-head"><span class="si-id">${esc(s.id)}</span>${s.track ? `<span class="chip">${esc(s.track)}</span>` : ''}${s.effort ? `<span class="chip">${esc(s.effort)}</span>` : ''}${s.manual ? '<span class="chip">✋ manual</span>' : ''}</span>
             <span class="si-title">${codeOnly(s.title) || '<i>untitled</i>'}</span>
          </span>
       </button>`)
@@ -128,6 +128,7 @@ export function stepDetailHtml(model, state, nav) {
       s.isReview && '<span class="tag">group review</span>',
       s.manual && '<span class="tag">✋ manual</span>',
       s.skipReview && '<span class="tag">skip review</span>',
+      s.effort && `<span class="tag">effort: ${esc(s.effort)}</span>`,
       s.kind && `<span class="tag">kind: ${esc(s.kind)}</span>`,
       s.priority != null && `<span class="tag subtle">priority ${esc(s.priority)}</span>`,
    ].filter(Boolean).join('');

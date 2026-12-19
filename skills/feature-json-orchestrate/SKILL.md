@@ -31,6 +31,8 @@ If you can't find .herdr-fleet.config.json or herdr is not installed, ask user w
 
 Use the same rules for `orchestrate.agents[].model` and for a model named in `orchestrate.instructions`.
 
+If a step has `"effort"` (`low`, `medium`, `high`, `xhigh`, `max`), pass `EFFORT=<value>` to `herdr-fleet`'s `launch.sh` (or apply the harness's effort setting for a native subagent) when starting that step's agent (implementer for a `STEP-…` step, reviewer for a `REVIEW-…` step). When `"effort"` is omitted, keep the agent's configured default.
+
 "Agent" below means a subagent or a Herdr agent, whichever the role got.
 
 Herdr run dir (`R` in `herdr-fleet`) is always `tasks/<slug>/orchestrate/`, one for the whole task. It holds prompts, reports, screenshots and secrets. The whole `tasks/` folder is in `.gitignore`. Before the first launch, check it with `git check-ignore -q tasks/<slug>/orchestrate/`; if it is not ignored, add `tasks/` to `.gitignore`. Never commit it.
@@ -67,7 +69,7 @@ Only you set `passes: true`. The implementer does not.
 
 ### Implement (agent)
 
-Agent should use skill `feature-json-implement-step`. Pass the step id. Save the subagent id (`resume` id).
+Agent should use skill `feature-json-implement-step`. Pass the step id. Save the subagent id (`resume` id). If the step specifies `"effort"`, launch the implementer with `EFFORT=<value>` (see [Models](#models)).
 
 Tell the implementer:
 

@@ -89,7 +89,7 @@ Spawn `feature-json-step-review` on `review.model` and the extra agents whose `w
 
 - If reviews have no comments at all, append a one-line review note to `progress.txt` and go to [Long checks](#long-checks).
 - If there are findings: **resume the same implementer** once, paste all review outputs. Then go to [Long checks](#long-checks), even if it skipped some nits.
-- You are not deciding what should be fixed. Implementer will take this decision.
+- You are not deciding what should be fixed. Implementer will take this decision, by the rules in skill `feature-json-implement-step` → "Review findings": it fixes real bugs and real problems, and it rejects findings about cases that will not happen and findings that change the scope of the feature.
 
 The review runs once per step. A second round is allowed only when the Fix was about as large as the step itself, or added a large new module. Then review only the diff of the Fix and resume the same implementer with the findings. There is no third round.
 

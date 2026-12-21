@@ -43,7 +43,7 @@ Herdr run dir (`R` in `herdr-fleet`) is always `tasks/<slug>/orchestrate/`, one 
 
 ### Fresh context
 
-Each phase of each step gets a new agent. Keep the implementer only until its step passes. No `/new`: start a new agent.
+Each phase of each step gets a new agent. Keep the implementer only until its step passes. Keep the reviewer until the Fix is done: a second review round goes to the same reviewer. Close the reviewer when you decide that there is no second round, or after the second round. No `/new`: start a new agent.
 
 ### Your notes
 
@@ -91,7 +91,7 @@ Spawn `feature-json-step-review` on `review.model` and the extra agents whose `w
 - If there are findings: **resume the same implementer** once, paste all review outputs. Then go to [Long checks](#long-checks), even if it skipped some nits.
 - You are not deciding what should be fixed. Implementer will take this decision, by the rules in skill `feature-json-implement-step` → "Review findings": it fixes real bugs and real problems, and it rejects findings about cases that will not happen and findings that change the scope of the feature.
 
-The review runs once per step. A second round is allowed only when the Fix was about as large as the step itself, or added a large new module. Then review only the diff of the Fix and resume the same implementer with the findings. There is no third round.
+The review runs once per step. A second round is allowed only when the Fix was about as large as the step itself, or added a large new module. Then resume the same reviewer that did the first round: the same agent in the same context, not a new one. Ask it to review only the diff of the Fix. If that agent is gone, start a new reviewer. Resume the same implementer with the findings. There is no third round.
 
 ### Long checks
 
